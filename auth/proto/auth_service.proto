@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.auth;
+
+import "auth.proto";
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/auth/pkg;auth";
+
+service AuthService {
+  // Registration
+  rpc Register(RegisterRequest) returns (RegisterResponse) {}
+
+  // Issue JWT tokens
+  rpc Login(LoginRequest) returns (LoginResponse) {}
+
+  // Refresh JWT tokens
+  rpc Refresh(RefreshRequest) returns (RefreshResponse) {}
+}

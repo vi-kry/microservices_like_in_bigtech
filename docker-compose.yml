@@ -1,0 +1,24 @@
+services:
+  auth:
+    container_name: auth_service
+    build:
+      context: ./
+      dockerfile: ./auth/Dockerfile
+    ports:
+      - "8083:50053"
+    networks:
+      - app-network
+  users:
+    container_name: users_service
+    build:
+      context: ./
+      dockerfile: ./auth/Dockerfile
+    ports:
+      - "8084:50053"
+    networks:
+      - app-network
+
+
+networks:
+  app-network:
+    driver: bridge

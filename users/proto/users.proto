@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.users;
+
+// не получилось подключить
+// import "buf/validate/validate.proto";
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/users/pkg;users";
+
+// User profile
+message UserProfile {
+  //  string nickname = 1 [(buf.validate.field).string = {
+  //    pattern: "^[a-z0-9_]{3,20}$"
+  //  }];
+
+  string nickname = 1;
+}
+
+// Create profile
+message CreateProfileRequest {
+  uint64 user_id = 1;
+  string nickname = 2;
+  optional string bio = 3;
+  optional string avatar_url = 4;
+}
+
+message CreateProfileResponse {
+  UserProfile user_profile = 1;
+}
+
+// Update profile
+message UpdateProfileRequest {
+  uint64 user_id = 1;
+  optional string nickname = 2;
+  optional string bio = 3;
+  optional string avatar_url = 4;
+}
+
+message UpdateProfileResponse {
+  UserProfile user_profile = 1;
+}
+
+// Get profile by user ID
+message GetProfileByIDRequest {
+  uint64 user_id = 1;
+}
+
+message GetProfileByIDResponse {
+  UserProfile user_profile = 1;
+}
+
+// Get profile by user nickname
+message GetProfileByNicknameRequest {
+  string nickname = 1;
+}
+
+message GetProfileByNicknameResponse {
+  UserProfile user_profile = 1;
+}
+
+// Search by nickname
+message SearchByNicknameRequest {
+  string query = 1;
+  uint32 limit = 2;
+}
+
+message SearchByNicknameResponse {
+  repeated UserProfile profiles = 1;
+}
