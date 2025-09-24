@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.chat;
+
+import "chat.proto";
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/chat/pkg;chat";
+
+service ChatService {
+  // Create direct chat
+  rpc CreateDirectChat(CreateDirectChatRequest) returns (CreateDirectChatResponse){};
+
+  // Get chat
+  rpc GetChat(GetChatRequest) returns (GetChatResponse){};
+
+  // List user chats
+  rpc ListUserChats(ListUserChatsRequest) returns (ListUserChatsResponse) {};
+
+  // List chat members
+  rpc ListChatMembers(ListChatMembersRequest) returns (ListChatMembersResponse) {};
+
+  // Send message
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {};
+
+  // List messages
+  rpc ListMessages(ListMessagesRequest) returns (ListMessagesResponse) {};
+
+  // Stream messages
+  rpc StreamMessages(StreamMessagesRequest) returns (stream Message) {};
+}

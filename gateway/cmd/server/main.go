@@ -2,6 +2,15 @@ package main
 
 import (
 	"context"
+	"log"
+	"net/http"
+
+	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+
+	auth "github.com/vi-kry/microservices_like_in_bigtech/auth/pkg"
+	users "github.com/vi-kry/microservices_like_in_bigtech/users/pkg"
 )
 
 func main() {
@@ -9,7 +18,24 @@ func main() {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 
-	//mux := runtime.NewServeMux(runtime.WithMarshalerOption(runtime.MIMEWildcard, &runtime.JSONPb{}))
-	//
-	//opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
+	// для импорта auth, users, social, chat использую replace в go.mod (как лучше сделать - не понял)
+
+	mux := runtime.NewServeMux(runtime.WithMarshalerOption(runtime.MIMEWildcard, &runtime.JSONPb{}))
+
+	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
+
+	err := auth.RegisterAuthServiceHandlerFromEndpoint(ctx, mux, "auth_service:8083", opts)
+	if err != nil {
+		log.Fatalf("failed to connect to auth service: %v", err)
+	}
+
+	err = users.RegisterUsersServiceHandlerFromEndpoint(ctx, mux, "users_service:8084", opts)
+	if err != nil {
+		log.Fatalf("failed to connect to users service: %v", err)
+	}
+
+	log.Println("gRPC-Gateway server listening on :8087")
+	if err := http.ListenAndServe(":8087", mux); err != nil {
+		log.Fatalf("failed to serve: %v", err)
+	}
 }
