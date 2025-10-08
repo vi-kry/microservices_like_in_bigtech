@@ -12,12 +12,42 @@ services:
     container_name: users_service
     build:
       context: ./
-      dockerfile: ./auth/Dockerfile
+      dockerfile: ./users/Dockerfile
     ports:
-      - "8084:50053"
+      - "8084:50054"
     networks:
       - app-network
-
+  chat:
+    container_name: chat_service
+    build:
+      context: ./
+      dockerfile: ./chat/Dockerfile
+    ports:
+      - "8085:50055"
+    networks:
+      - app-network
+  social:
+    container_name: social_service
+    build:
+      context: ./
+      dockerfile: ./social/Dockerfile
+    ports:
+      - "8086:50056"
+    networks:
+      - app-network
+  gateway:
+    container_name: gateway_service
+    build:
+      context: ./gateway
+    ports:
+      - "8087:50057"
+    networks:
+      - app-network
+    depends_on:
+      - auth
+      - chat
+      - social
+      - users
 
 networks:
   app-network:

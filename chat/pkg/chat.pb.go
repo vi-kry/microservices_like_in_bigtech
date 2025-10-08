@@ -746,6 +746,42 @@ func (x *StreamMessagesRequest) GetSinceUnixMs() int64 {
 	return 0
 }
 
+type StreamMessagesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StreamMessagesResponse) Reset() {
+	*x = StreamMessagesResponse{}
+	mi := &file_chat_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamMessagesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamMessagesResponse) ProtoMessage() {}
+
+func (x *StreamMessagesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamMessagesResponse.ProtoReflect.Descriptor instead.
+func (*StreamMessagesResponse) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{15}
+}
+
 var File_chat_proto protoreflect.FileDescriptor
 
 const file_chat_proto_rawDesc = "" +
@@ -793,7 +829,8 @@ const file_chat_proto_rawDesc = "" +
 	"\x15StreamMessagesRequest\x12\x17\n" +
 	"\achat_id\x18\x01 \x01(\x04R\x06chatId\x12'\n" +
 	"\rsince_unix_ms\x18\x02 \x01(\x03H\x00R\vsinceUnixMs\x88\x01\x01B\x10\n" +
-	"\x0e_since_unix_msB\xea\x02\n" +
+	"\x0e_since_unix_ms\"\x18\n" +
+	"\x16StreamMessagesResponseB\xea\x02\n" +
 	"8com.github.com.vi_kry.microservices_like_in_bigtech.chatB\tChatProtoP\x01Z=github.com/vi-kry/microservices_like_in_bigtech/chat/pkg;chat\xa2\x02\x05GCVMC\xaa\x020Github.Com.ViKry.MicroservicesLikeInBigtech.Chat\xca\x020Github\\Com\\ViKry\\MicroservicesLikeInBigtech\\Chat\xe2\x02<Github\\Com\\ViKry\\MicroservicesLikeInBigtech\\Chat\\GPBMetadata\xea\x024Github::Com::ViKry::MicroservicesLikeInBigtech::Chatb\x06proto3"
 
 var (
@@ -808,7 +845,7 @@ func file_chat_proto_rawDescGZIP() []byte {
 	return file_chat_proto_rawDescData
 }
 
-var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_chat_proto_goTypes = []any{
 	(*Chat)(nil),                     // 0: github.com.vi_kry.microservices_like_in_bigtech.chat.Chat
 	(*Message)(nil),                  // 1: github.com.vi_kry.microservices_like_in_bigtech.chat.Message
@@ -825,6 +862,7 @@ var file_chat_proto_goTypes = []any{
 	(*ListMessagesRequest)(nil),      // 12: github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesRequest
 	(*ListMessagesResponse)(nil),     // 13: github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse
 	(*StreamMessagesRequest)(nil),    // 14: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesRequest
+	(*StreamMessagesResponse)(nil),   // 15: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesResponse
 }
 var file_chat_proto_depIdxs = []int32{
 	0, // 0: github.com.vi_kry.microservices_like_in_bigtech.chat.GetChatResponse.chat:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Chat
@@ -852,7 +890,7 @@ func file_chat_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chat_proto_rawDesc), len(file_chat_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

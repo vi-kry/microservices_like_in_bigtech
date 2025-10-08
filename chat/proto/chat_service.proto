@@ -26,5 +26,5 @@ service ChatService {
   rpc ListMessages(ListMessagesRequest) returns (ListMessagesResponse) {};
 
   // Stream messages
-  rpc StreamMessages(StreamMessagesRequest) returns (stream Message) {};
+  rpc StreamMessages(StreamMessagesRequest) returns (stream StreamMessagesResponse) {};
 }

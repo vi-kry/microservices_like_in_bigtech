@@ -79,3 +79,5 @@ message StreamMessagesRequest {
   uint64 chat_id = 1;
   optional int64 since_unix_ms = 2;
 }
+
+message StreamMessagesResponse {}

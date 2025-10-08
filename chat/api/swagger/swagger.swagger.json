@@ -225,13 +225,13 @@
               "type": "object",
               "properties": {
                 "result": {
-                  "$ref": "#/definitions/chatMessage"
+                  "$ref": "#/definitions/chatStreamMessagesResponse"
                 },
                 "error": {
                   "$ref": "#/definitions/rpcStatus"
                 }
               },
-              "title": "Stream result of chatMessage"
+              "title": "Stream result of chatStreamMessagesResponse"
             }
           },
           "default": {
@@ -431,6 +431,9 @@
         }
       },
       "title": "Stream messages"
+    },
+    "chatStreamMessagesResponse": {
+      "type": "object"
     },
     "protobufAny": {
       "type": "object",

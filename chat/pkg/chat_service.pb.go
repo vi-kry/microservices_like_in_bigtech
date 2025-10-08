@@ -25,15 +25,15 @@ var File_chat_service_proto protoreflect.FileDescriptor
 const file_chat_service_proto_rawDesc = "" +
 	"\n" +
 	"\x12chat_service.proto\x124github.com.vi_kry.microservices_like_in_bigtech.chat\x1a\n" +
-	"chat.proto2\xb2\t\n" +
+	"chat.proto2\xc1\t\n" +
 	"\vChatService\x12\xb3\x01\n" +
 	"\x10CreateDirectChat\x12M.github.com.vi_kry.microservices_like_in_bigtech.chat.CreateDirectChatRequest\x1aN.github.com.vi_kry.microservices_like_in_bigtech.chat.CreateDirectChatResponse\"\x00\x12\x98\x01\n" +
 	"\aGetChat\x12D.github.com.vi_kry.microservices_like_in_bigtech.chat.GetChatRequest\x1aE.github.com.vi_kry.microservices_like_in_bigtech.chat.GetChatResponse\"\x00\x12\xaa\x01\n" +
 	"\rListUserChats\x12J.github.com.vi_kry.microservices_like_in_bigtech.chat.ListUserChatsRequest\x1aK.github.com.vi_kry.microservices_like_in_bigtech.chat.ListUserChatsResponse\"\x00\x12\xb0\x01\n" +
 	"\x0fListChatMembers\x12L.github.com.vi_kry.microservices_like_in_bigtech.chat.ListChatMembersRequest\x1aM.github.com.vi_kry.microservices_like_in_bigtech.chat.ListChatMembersResponse\"\x00\x12\xa4\x01\n" +
 	"\vSendMessage\x12H.github.com.vi_kry.microservices_like_in_bigtech.chat.SendMessageRequest\x1aI.github.com.vi_kry.microservices_like_in_bigtech.chat.SendMessageResponse\"\x00\x12\xa7\x01\n" +
-	"\fListMessages\x12I.github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesRequest\x1aJ.github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse\"\x00\x12\xa0\x01\n" +
-	"\x0eStreamMessages\x12K.github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesRequest\x1a=.github.com.vi_kry.microservices_like_in_bigtech.chat.Message\"\x000\x01B\xf1\x02\n" +
+	"\fListMessages\x12I.github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesRequest\x1aJ.github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse\"\x00\x12\xaf\x01\n" +
+	"\x0eStreamMessages\x12K.github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesRequest\x1aL.github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesResponse\"\x000\x01B\xf1\x02\n" +
 	"8com.github.com.vi_kry.microservices_like_in_bigtech.chatB\x10ChatServiceProtoP\x01Z=github.com/vi-kry/microservices_like_in_bigtech/chat/pkg;chat\xa2\x02\x05GCVMC\xaa\x020Github.Com.ViKry.MicroservicesLikeInBigtech.Chat\xca\x020Github\\Com\\ViKry\\MicroservicesLikeInBigtech\\Chat\xe2\x02<Github\\Com\\ViKry\\MicroservicesLikeInBigtech\\Chat\\GPBMetadata\xea\x024Github::Com::ViKry::MicroservicesLikeInBigtech::Chatb\x06proto3"
 
 var file_chat_service_proto_goTypes = []any{
@@ -50,7 +50,7 @@ var file_chat_service_proto_goTypes = []any{
 	(*ListChatMembersResponse)(nil),  // 10: github.com.vi_kry.microservices_like_in_bigtech.chat.ListChatMembersResponse
 	(*SendMessageResponse)(nil),      // 11: github.com.vi_kry.microservices_like_in_bigtech.chat.SendMessageResponse
 	(*ListMessagesResponse)(nil),     // 12: github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse
-	(*Message)(nil),                  // 13: github.com.vi_kry.microservices_like_in_bigtech.chat.Message
+	(*StreamMessagesResponse)(nil),   // 13: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesResponse
 }
 var file_chat_service_proto_depIdxs = []int32{
 	0,  // 0: github.com.vi_kry.microservices_like_in_bigtech.chat.ChatService.CreateDirectChat:input_type -> github.com.vi_kry.microservices_like_in_bigtech.chat.CreateDirectChatRequest
@@ -66,7 +66,7 @@ var file_chat_service_proto_depIdxs = []int32{
 	10, // 10: github.com.vi_kry.microservices_like_in_bigtech.chat.ChatService.ListChatMembers:output_type -> github.com.vi_kry.microservices_like_in_bigtech.chat.ListChatMembersResponse
 	11, // 11: github.com.vi_kry.microservices_like_in_bigtech.chat.ChatService.SendMessage:output_type -> github.com.vi_kry.microservices_like_in_bigtech.chat.SendMessageResponse
 	12, // 12: github.com.vi_kry.microservices_like_in_bigtech.chat.ChatService.ListMessages:output_type -> github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse
-	13, // 13: github.com.vi_kry.microservices_like_in_bigtech.chat.ChatService.StreamMessages:output_type -> github.com.vi_kry.microservices_like_in_bigtech.chat.Message
+	13, // 13: github.com.vi_kry.microservices_like_in_bigtech.chat.ChatService.StreamMessages:output_type -> github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesResponse
 	7,  // [7:14] is the sub-list for method output_type
 	0,  // [0:7] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
