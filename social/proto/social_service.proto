@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.social;
+
+import "social.proto";
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/social/pkg;social";
+
+service SocialService {
+  // Send friend request
+  rpc SendFriendRequest(SendFriendRequestRequest) returns (SendFriendRequestResponse) {}
+
+  // List requests
+  rpc ListRequests(ListRequestsRequest) returns (ListRequestsResponse) {}
+
+  // Accept friend request
+  rpc AcceptFriendRequest(AcceptFriendRequestRequest) returns (AcceptFriendRequestResponse) {}
+
+  // Decline friend request
+  rpc DeclineFriendRequest(DeclineFriendRequestRequest) returns (DeclineFriendRequestResponse) {}
+
+  // Remove friend
+  rpc RemoveFriend(RemoveFriendRequest) returns (RemoveFriendResponse) {}
+
+  // List friends
+  rpc ListFriends(ListFriendsRequest) returns (ListFriendsResponse) {}
+}

@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.social;
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/social/pkg;social";
+
+// Send friend request
+message SendFriendRequestRequest {
+  string user_id = 1;
+}
+
+message SendFriendRequestResponse {
+  FriendRequest request = 1;
+}
+
+// List requests
+message ListRequestsRequest {
+  string user_id = 1;
+}
+
+message ListRequestsResponse {
+  repeated FriendRequest requests = 1;
+}
+
+// Accept friend request
+message AcceptFriendRequestRequest {
+  string request_id = 1;
+}
+
+message AcceptFriendRequestResponse {
+  FriendRequest request = 1;
+}
+
+// Decline friend request
+message DeclineFriendRequestRequest {
+  string request_id = 1;
+}
+
+message DeclineFriendRequestResponse {
+  FriendRequest request = 1;
+}
+
+// Remove friend
+message RemoveFriendRequest {
+  string user_id = 1;
+}
+
+message RemoveFriendResponse {
+
+}
+
+// List friends
+message ListFriendsRequest {
+  string user_id = 1;
+  uint32 limit = 2;
+  optional string cursor = 3;
+}
+
+message ListFriendsResponse {
+  repeated string friend_user_ids = 1;
+  optional string next_cursor = 2;
+}
+
+// Friend request status
+enum FriendRequestStatus {
+  // status not specified
+  FRIEND_REQUEST_STATUS_UNSPECIFIED = 0;
+
+  // pending status
+  FRIEND_REQUEST_STATUS_PENDING = 1;
+
+  // accepted status
+  FRIEND_REQUEST_STATUS_ACCEPTED = 2;
+
+  // declined status
+  FRIEND_REQUEST_STATUS_DECLINED = 3;
+}
+
+// Friend request object
+message FriendRequest {
+  string request_id = 1;
+  FriendRequestStatus status = 2;
+
+}

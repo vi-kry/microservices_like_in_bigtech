@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.chat;
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/chat/pkg;chat";
+
+// Chat
+message Chat {
+  uint64 chat_id = 1;
+  string name = 2;
+}
+
+// Message
+message Message {
+  uint64 message_id = 1;
+  string text = 2;
+}
+
+// Create direct chat
+message CreateDirectChatRequest {
+  uint64 participant_id = 1;
+}
+
+message CreateDirectChatResponse {
+  uint64 chat_id = 1;
+}
+
+// Get chat
+message GetChatRequest {
+  uint64 chat_id = 1;
+}
+
+message GetChatResponse {
+  Chat chat = 1;
+}
+
+// Get chat list by user ID
+message ListUserChatsRequest {
+  uint64 user_id = 1;
+}
+
+message ListUserChatsResponse {
+  repeated Chat chats = 1;
+}
+
+// Get user list by chat ID
+message ListChatMembersRequest {
+  uint64 chat_id = 1;
+}
+
+message ListChatMembersResponse {
+  repeated uint64 user_ids = 1;
+}
+
+// Send message
+message SendMessageRequest {
+  uint64 chat_id = 1;
+  string text = 2;
+}
+
+message SendMessageResponse {
+  Message message = 1;
+}
+
+// List messages
+message ListMessagesRequest {
+  uint64 chat_id = 1;
+  uint32  limit = 2;
+  optional string cursor = 3;
+}
+
+message ListMessagesResponse {
+  repeated Message messages = 1;
+  optional string next_cursor = 2;
+}
+
+// Stream messages
+message StreamMessagesRequest {
+  uint64 chat_id = 1;
+  optional int64 since_unix_ms = 2;
+}
+
+message StreamMessagesResponse {}

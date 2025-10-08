@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package github.com.vi_kry.microservices_like_in_bigtech.users;
+
+import "users.proto";
+
+option go_package = "github.com/vi-kry/microservices_like_in_bigtech/users/pkg;users";
+
+service UsersService {
+  // Create profile
+  rpc CreateProfile(CreateProfileRequest) returns (CreateProfileResponse){}
+
+  // Update profile
+  rpc UpdateProfile(UpdateProfileRequest) returns (UpdateProfileResponse) {}
+
+  // Get profile by user ID
+  rpc GetProfileByID(GetProfileByIDRequest) returns (GetProfileByIDResponse) {}
+
+  // Get profile by user nickname
+  rpc GetProfileByNickname(GetProfileByNicknameRequest) returns (GetProfileByNicknameResponse) {}
+
+  // Search by user nickname
+  rpc SearchByNickname(SearchByNicknameRequest) returns (SearchByNicknameResponse){}
+}
