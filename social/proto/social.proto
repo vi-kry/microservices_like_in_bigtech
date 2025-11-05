@@ -80,5 +80,4 @@ enum FriendRequestStatus {
 message FriendRequest {
   string request_id = 1;
   FriendRequestStatus status = 2;
-
 }

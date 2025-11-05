@@ -262,11 +262,16 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "name": {
           "type": "string"
+        },
+        "userIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "title": "Chat"
@@ -275,8 +280,7 @@
       "type": "object",
       "properties": {
         "participantId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         }
       },
       "title": "Create direct chat"
@@ -285,8 +289,7 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         }
       }
     },
@@ -294,8 +297,7 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         }
       },
       "title": "Get chat"
@@ -312,8 +314,7 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         }
       },
       "title": "Get user list by chat ID"
@@ -324,8 +325,7 @@
         "userIds": {
           "type": "array",
           "items": {
-            "type": "string",
-            "format": "uint64"
+            "type": "string"
           }
         }
       }
@@ -334,8 +334,7 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "limit": {
           "type": "integer",
@@ -366,8 +365,7 @@
       "type": "object",
       "properties": {
         "userId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         }
       },
       "title": "Get chat list by user ID"
@@ -388,8 +386,7 @@
       "type": "object",
       "properties": {
         "messageId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "text": {
           "type": "string"
@@ -401,8 +398,7 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "text": {
           "type": "string"
@@ -422,18 +418,22 @@
       "type": "object",
       "properties": {
         "chatId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "sinceUnixMs": {
           "type": "string",
-          "format": "int64"
+          "format": "date-time"
         }
       },
       "title": "Stream messages"
     },
     "chatStreamMessagesResponse": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "message": {
+          "$ref": "#/definitions/chatMessage"
+        }
+      }
     },
     "protobufAny": {
       "type": "object",

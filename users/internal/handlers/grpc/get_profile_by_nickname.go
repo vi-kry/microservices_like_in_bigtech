@@ -6,7 +6,15 @@ import (
 	pb "github.com/vi-kry/microservices_like_in_bigtech/users/pkg"
 )
 
-func (s *Server) GetProfileByNickname(ctx context.Context, req *pb.GetProfileByNicknameRequest) (*pb.GetProfileByNicknameResponse, error) {
+func (h *Handler) GetProfileByNickname(ctx context.Context, req *pb.GetProfileByNicknameRequest) (*pb.GetProfileByNicknameResponse, error) {
+	userProfile, err := h.UsersUsecase.GetProfileByNickname(ctx, req.Nickname)
+	if err != nil {
+		return nil, err
+	}
 
-	return &pb.GetProfileByNicknameResponse{UserProfile: &pb.UserProfile{Nickname: req.Nickname}}, nil
+	userProfileToPb := modelsUserProfileToPb(userProfile)
+
+	return &pb.GetProfileByNicknameResponse{
+		UserProfile: userProfileToPb,
+	}, nil
 }

@@ -9,6 +9,7 @@ package chat
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -24,8 +25,9 @@ const (
 // Chat
 type Chat struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	UserIds       []string               `protobuf:"bytes,3,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -60,11 +62,11 @@ func (*Chat) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Chat) GetChatId() uint64 {
+func (x *Chat) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
 func (x *Chat) GetName() string {
@@ -74,10 +76,17 @@ func (x *Chat) GetName() string {
 	return ""
 }
 
+func (x *Chat) GetUserIds() []string {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
 // Message
 type Message struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	MessageId     uint64                 `protobuf:"varint,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	MessageId     string                 `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
 	Text          string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -113,11 +122,11 @@ func (*Message) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *Message) GetMessageId() uint64 {
+func (x *Message) GetMessageId() string {
 	if x != nil {
 		return x.MessageId
 	}
-	return 0
+	return ""
 }
 
 func (x *Message) GetText() string {
@@ -130,7 +139,7 @@ func (x *Message) GetText() string {
 // Create direct chat
 type CreateDirectChatRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ParticipantId uint64                 `protobuf:"varint,1,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
+	ParticipantId string                 `protobuf:"bytes,1,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -165,16 +174,16 @@ func (*CreateDirectChatRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CreateDirectChatRequest) GetParticipantId() uint64 {
+func (x *CreateDirectChatRequest) GetParticipantId() string {
 	if x != nil {
 		return x.ParticipantId
 	}
-	return 0
+	return ""
 }
 
 type CreateDirectChatResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -209,17 +218,17 @@ func (*CreateDirectChatResponse) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *CreateDirectChatResponse) GetChatId() uint64 {
+func (x *CreateDirectChatResponse) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
 // Get chat
 type GetChatRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -254,11 +263,11 @@ func (*GetChatRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *GetChatRequest) GetChatId() uint64 {
+func (x *GetChatRequest) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
 type GetChatResponse struct {
@@ -308,7 +317,7 @@ func (x *GetChatResponse) GetChat() *Chat {
 // Get chat list by user ID
 type ListUserChatsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -343,11 +352,11 @@ func (*ListUserChatsRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *ListUserChatsRequest) GetUserId() uint64 {
+func (x *ListUserChatsRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
-	return 0
+	return ""
 }
 
 type ListUserChatsResponse struct {
@@ -397,7 +406,7 @@ func (x *ListUserChatsResponse) GetChats() []*Chat {
 // Get user list by chat ID
 type ListChatMembersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -432,16 +441,16 @@ func (*ListChatMembersRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *ListChatMembersRequest) GetChatId() uint64 {
+func (x *ListChatMembersRequest) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
 type ListChatMembersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserIds       []uint64               `protobuf:"varint,1,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	UserIds       []string               `protobuf:"bytes,1,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -476,7 +485,7 @@ func (*ListChatMembersResponse) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *ListChatMembersResponse) GetUserIds() []uint64 {
+func (x *ListChatMembersResponse) GetUserIds() []string {
 	if x != nil {
 		return x.UserIds
 	}
@@ -486,7 +495,7 @@ func (x *ListChatMembersResponse) GetUserIds() []uint64 {
 // Send message
 type SendMessageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
 	Text          string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -522,11 +531,11 @@ func (*SendMessageRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *SendMessageRequest) GetChatId() uint64 {
+func (x *SendMessageRequest) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
 func (x *SendMessageRequest) GetText() string {
@@ -583,7 +592,7 @@ func (x *SendMessageResponse) GetMessage() *Message {
 // List messages
 type ListMessagesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
 	Limit         uint32                 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	Cursor        *string                `protobuf:"bytes,3,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -620,11 +629,11 @@ func (*ListMessagesRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *ListMessagesRequest) GetChatId() uint64 {
+func (x *ListMessagesRequest) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
 func (x *ListMessagesRequest) GetLimit() uint32 {
@@ -696,8 +705,8 @@ func (x *ListMessagesResponse) GetNextCursor() string {
 // Stream messages
 type StreamMessagesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ChatId        uint64                 `protobuf:"varint,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
-	SinceUnixMs   *int64                 `protobuf:"varint,2,opt,name=since_unix_ms,json=sinceUnixMs,proto3,oneof" json:"since_unix_ms,omitempty"`
+	ChatId        string                 `protobuf:"bytes,1,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	SinceUnixMs   *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=since_unix_ms,json=sinceUnixMs,proto3,oneof" json:"since_unix_ms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -732,22 +741,23 @@ func (*StreamMessagesRequest) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *StreamMessagesRequest) GetChatId() uint64 {
+func (x *StreamMessagesRequest) GetChatId() string {
 	if x != nil {
 		return x.ChatId
 	}
-	return 0
+	return ""
 }
 
-func (x *StreamMessagesRequest) GetSinceUnixMs() int64 {
-	if x != nil && x.SinceUnixMs != nil {
-		return *x.SinceUnixMs
+func (x *StreamMessagesRequest) GetSinceUnixMs() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SinceUnixMs
 	}
-	return 0
+	return nil
 }
 
 type StreamMessagesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Message       *Message               `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -782,42 +792,50 @@ func (*StreamMessagesResponse) Descriptor() ([]byte, []int) {
 	return file_chat_proto_rawDescGZIP(), []int{15}
 }
 
+func (x *StreamMessagesResponse) GetMessage() *Message {
+	if x != nil {
+		return x.Message
+	}
+	return nil
+}
+
 var File_chat_proto protoreflect.FileDescriptor
 
 const file_chat_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"chat.proto\x124github.com.vi_kry.microservices_like_in_bigtech.chat\"3\n" +
+	"chat.proto\x124github.com.vi_kry.microservices_like_in_bigtech.chat\x1a\x1fgoogle/protobuf/timestamp.proto\"N\n" +
 	"\x04Chat\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"<\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
+	"\buser_ids\x18\x03 \x03(\tR\auserIds\"<\n" +
 	"\aMessage\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x01 \x01(\x04R\tmessageId\x12\x12\n" +
+	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\"@\n" +
 	"\x17CreateDirectChatRequest\x12%\n" +
-	"\x0eparticipant_id\x18\x01 \x01(\x04R\rparticipantId\"3\n" +
+	"\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\"3\n" +
 	"\x18CreateDirectChatResponse\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\")\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\")\n" +
 	"\x0eGetChatRequest\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\"a\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\"a\n" +
 	"\x0fGetChatResponse\x12N\n" +
 	"\x04chat\x18\x01 \x01(\v2:.github.com.vi_kry.microservices_like_in_bigtech.chat.ChatR\x04chat\"/\n" +
 	"\x14ListUserChatsRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x04R\x06userId\"i\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"i\n" +
 	"\x15ListUserChatsResponse\x12P\n" +
 	"\x05chats\x18\x01 \x03(\v2:.github.com.vi_kry.microservices_like_in_bigtech.chat.ChatR\x05chats\"1\n" +
 	"\x16ListChatMembersRequest\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\"4\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\"4\n" +
 	"\x17ListChatMembersResponse\x12\x19\n" +
-	"\buser_ids\x18\x01 \x03(\x04R\auserIds\"A\n" +
+	"\buser_ids\x18\x01 \x03(\tR\auserIds\"A\n" +
 	"\x12SendMessageRequest\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\x12\x12\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\"n\n" +
 	"\x13SendMessageResponse\x12W\n" +
 	"\amessage\x18\x01 \x01(\v2=.github.com.vi_kry.microservices_like_in_bigtech.chat.MessageR\amessage\"l\n" +
 	"\x13ListMessagesRequest\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\x12\x14\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\rR\x05limit\x12\x1b\n" +
 	"\x06cursor\x18\x03 \x01(\tH\x00R\x06cursor\x88\x01\x01B\t\n" +
 	"\a_cursor\"\xa7\x01\n" +
@@ -825,12 +843,13 @@ const file_chat_proto_rawDesc = "" +
 	"\bmessages\x18\x01 \x03(\v2=.github.com.vi_kry.microservices_like_in_bigtech.chat.MessageR\bmessages\x12$\n" +
 	"\vnext_cursor\x18\x02 \x01(\tH\x00R\n" +
 	"nextCursor\x88\x01\x01B\x0e\n" +
-	"\f_next_cursor\"k\n" +
+	"\f_next_cursor\"\x87\x01\n" +
 	"\x15StreamMessagesRequest\x12\x17\n" +
-	"\achat_id\x18\x01 \x01(\x04R\x06chatId\x12'\n" +
-	"\rsince_unix_ms\x18\x02 \x01(\x03H\x00R\vsinceUnixMs\x88\x01\x01B\x10\n" +
-	"\x0e_since_unix_ms\"\x18\n" +
-	"\x16StreamMessagesResponseB\xea\x02\n" +
+	"\achat_id\x18\x01 \x01(\tR\x06chatId\x12C\n" +
+	"\rsince_unix_ms\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\vsinceUnixMs\x88\x01\x01B\x10\n" +
+	"\x0e_since_unix_ms\"q\n" +
+	"\x16StreamMessagesResponse\x12W\n" +
+	"\amessage\x18\x01 \x01(\v2=.github.com.vi_kry.microservices_like_in_bigtech.chat.MessageR\amessageB\xea\x02\n" +
 	"8com.github.com.vi_kry.microservices_like_in_bigtech.chatB\tChatProtoP\x01Z=github.com/vi-kry/microservices_like_in_bigtech/chat/pkg;chat\xa2\x02\x05GCVMC\xaa\x020Github.Com.ViKry.MicroservicesLikeInBigtech.Chat\xca\x020Github\\Com\\ViKry\\MicroservicesLikeInBigtech\\Chat\xe2\x02<Github\\Com\\ViKry\\MicroservicesLikeInBigtech\\Chat\\GPBMetadata\xea\x024Github::Com::ViKry::MicroservicesLikeInBigtech::Chatb\x06proto3"
 
 var (
@@ -863,17 +882,20 @@ var file_chat_proto_goTypes = []any{
 	(*ListMessagesResponse)(nil),     // 13: github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse
 	(*StreamMessagesRequest)(nil),    // 14: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesRequest
 	(*StreamMessagesResponse)(nil),   // 15: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesResponse
+	(*timestamppb.Timestamp)(nil),    // 16: google.protobuf.Timestamp
 }
 var file_chat_proto_depIdxs = []int32{
-	0, // 0: github.com.vi_kry.microservices_like_in_bigtech.chat.GetChatResponse.chat:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Chat
-	0, // 1: github.com.vi_kry.microservices_like_in_bigtech.chat.ListUserChatsResponse.chats:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Chat
-	1, // 2: github.com.vi_kry.microservices_like_in_bigtech.chat.SendMessageResponse.message:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Message
-	1, // 3: github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse.messages:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Message
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	0,  // 0: github.com.vi_kry.microservices_like_in_bigtech.chat.GetChatResponse.chat:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Chat
+	0,  // 1: github.com.vi_kry.microservices_like_in_bigtech.chat.ListUserChatsResponse.chats:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Chat
+	1,  // 2: github.com.vi_kry.microservices_like_in_bigtech.chat.SendMessageResponse.message:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Message
+	1,  // 3: github.com.vi_kry.microservices_like_in_bigtech.chat.ListMessagesResponse.messages:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Message
+	16, // 4: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesRequest.since_unix_ms:type_name -> google.protobuf.Timestamp
+	1,  // 5: github.com.vi_kry.microservices_like_in_bigtech.chat.StreamMessagesResponse.message:type_name -> github.com.vi_kry.microservices_like_in_bigtech.chat.Message
+	6,  // [6:6] is the sub-list for method output_type
+	6,  // [6:6] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_chat_proto_init() }

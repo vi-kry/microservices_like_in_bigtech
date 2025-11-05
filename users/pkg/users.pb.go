@@ -23,8 +23,14 @@ const (
 
 // User profile
 type UserProfile struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Nickname      string                 `protobuf:"bytes,1,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	//  string nickname = 1 [(buf.validate.field).string = {
+	//    pattern: "^[a-z0-9_]{3,20}$"
+	//  }];
+	UserId        string  `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Nickname      string  `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	Bio           *string `protobuf:"bytes,3,opt,name=bio,proto3,oneof" json:"bio,omitempty"`
+	AvatarUrl     *string `protobuf:"bytes,4,opt,name=avatar_url,json=avatarUrl,proto3,oneof" json:"avatar_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -59,6 +65,13 @@ func (*UserProfile) Descriptor() ([]byte, []int) {
 	return file_users_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *UserProfile) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
 func (x *UserProfile) GetNickname() string {
 	if x != nil {
 		return x.Nickname
@@ -66,10 +79,24 @@ func (x *UserProfile) GetNickname() string {
 	return ""
 }
 
+func (x *UserProfile) GetBio() string {
+	if x != nil && x.Bio != nil {
+		return *x.Bio
+	}
+	return ""
+}
+
+func (x *UserProfile) GetAvatarUrl() string {
+	if x != nil && x.AvatarUrl != nil {
+		return *x.AvatarUrl
+	}
+	return ""
+}
+
 // Create profile
 type CreateProfileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Nickname      string                 `protobuf:"bytes,2,opt,name=nickname,proto3" json:"nickname,omitempty"`
 	Bio           *string                `protobuf:"bytes,3,opt,name=bio,proto3,oneof" json:"bio,omitempty"`
 	AvatarUrl     *string                `protobuf:"bytes,4,opt,name=avatar_url,json=avatarUrl,proto3,oneof" json:"avatar_url,omitempty"`
@@ -107,11 +134,11 @@ func (*CreateProfileRequest) Descriptor() ([]byte, []int) {
 	return file_users_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CreateProfileRequest) GetUserId() uint64 {
+func (x *CreateProfileRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
-	return 0
+	return ""
 }
 
 func (x *CreateProfileRequest) GetNickname() string {
@@ -182,7 +209,7 @@ func (x *CreateProfileResponse) GetUserProfile() *UserProfile {
 // Update profile
 type UpdateProfileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Nickname      *string                `protobuf:"bytes,2,opt,name=nickname,proto3,oneof" json:"nickname,omitempty"`
 	Bio           *string                `protobuf:"bytes,3,opt,name=bio,proto3,oneof" json:"bio,omitempty"`
 	AvatarUrl     *string                `protobuf:"bytes,4,opt,name=avatar_url,json=avatarUrl,proto3,oneof" json:"avatar_url,omitempty"`
@@ -220,11 +247,11 @@ func (*UpdateProfileRequest) Descriptor() ([]byte, []int) {
 	return file_users_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *UpdateProfileRequest) GetUserId() uint64 {
+func (x *UpdateProfileRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
-	return 0
+	return ""
 }
 
 func (x *UpdateProfileRequest) GetNickname() string {
@@ -295,7 +322,7 @@ func (x *UpdateProfileResponse) GetUserProfile() *UserProfile {
 // Get profile by user ID
 type GetProfileByIDRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -330,11 +357,11 @@ func (*GetProfileByIDRequest) Descriptor() ([]byte, []int) {
 	return file_users_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *GetProfileByIDRequest) GetUserId() uint64 {
+func (x *GetProfileByIDRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
-	return 0
+	return ""
 }
 
 type GetProfileByIDResponse struct {
@@ -571,11 +598,17 @@ var File_users_proto protoreflect.FileDescriptor
 
 const file_users_proto_rawDesc = "" +
 	"\n" +
-	"\vusers.proto\x125github.com.vi_kry.microservices_like_in_bigtech.users\")\n" +
-	"\vUserProfile\x12\x1a\n" +
-	"\bnickname\x18\x01 \x01(\tR\bnickname\"\x9d\x01\n" +
+	"\vusers.proto\x125github.com.vi_kry.microservices_like_in_bigtech.users\"\x94\x01\n" +
+	"\vUserProfile\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1a\n" +
+	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x15\n" +
+	"\x03bio\x18\x03 \x01(\tH\x00R\x03bio\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"avatar_url\x18\x04 \x01(\tH\x01R\tavatarUrl\x88\x01\x01B\x06\n" +
+	"\x04_bioB\r\n" +
+	"\v_avatar_url\"\x9d\x01\n" +
 	"\x14CreateProfileRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x04R\x06userId\x12\x1a\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1a\n" +
 	"\bnickname\x18\x02 \x01(\tR\bnickname\x12\x15\n" +
 	"\x03bio\x18\x03 \x01(\tH\x00R\x03bio\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -585,7 +618,7 @@ const file_users_proto_rawDesc = "" +
 	"\x15CreateProfileResponse\x12e\n" +
 	"\fuser_profile\x18\x01 \x01(\v2B.github.com.vi_kry.microservices_like_in_bigtech.users.UserProfileR\vuserProfile\"\xaf\x01\n" +
 	"\x14UpdateProfileRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x04R\x06userId\x12\x1f\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1f\n" +
 	"\bnickname\x18\x02 \x01(\tH\x00R\bnickname\x88\x01\x01\x12\x15\n" +
 	"\x03bio\x18\x03 \x01(\tH\x01R\x03bio\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -596,7 +629,7 @@ const file_users_proto_rawDesc = "" +
 	"\x15UpdateProfileResponse\x12e\n" +
 	"\fuser_profile\x18\x01 \x01(\v2B.github.com.vi_kry.microservices_like_in_bigtech.users.UserProfileR\vuserProfile\"0\n" +
 	"\x15GetProfileByIDRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x04R\x06userId\"\x7f\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"\x7f\n" +
 	"\x16GetProfileByIDResponse\x12e\n" +
 	"\fuser_profile\x18\x01 \x01(\v2B.github.com.vi_kry.microservices_like_in_bigtech.users.UserProfileR\vuserProfile\"9\n" +
 	"\x1bGetProfileByNicknameRequest\x12\x1a\n" +
@@ -655,6 +688,7 @@ func file_users_proto_init() {
 	if File_users_proto != nil {
 		return
 	}
+	file_users_proto_msgTypes[0].OneofWrappers = []any{}
 	file_users_proto_msgTypes[1].OneofWrappers = []any{}
 	file_users_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
