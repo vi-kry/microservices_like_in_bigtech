@@ -2,15 +2,24 @@ package handler_grpc
 
 import (
 	"context"
+	"github.com/google/uuid"
 
 	pb "github.com/vi-kry/microservices_like_in_bigtech/social/pkg"
 )
 
-func (s *Server) SendFriendRequest(ctx context.Context, req *pb.SendFriendRequestRequest) (*pb.SendFriendRequestResponse, error) {
+func (h *Handler) SendFriendRequest(
+	ctx context.Context,
+	req *pb.SendFriendRequestRequest,
+) (*pb.SendFriendRequestResponse, error) {
+
+	friendRequest, err := h.SocialService.SendFriendRequest(ctx, uuid.MustParse(req.UserId))
+	if err != nil {
+		return nil, err
+	}
+
+	FriendRequestToPb := modelsFriendRequestToPb(friendRequest)
+
 	return &pb.SendFriendRequestResponse{
-		Request: &pb.FriendRequest{
-			RequestId: "1",
-			Status:    pb.FriendRequestStatus_FRIEND_REQUEST_STATUS_PENDING,
-		},
+		Request: FriendRequestToPb,
 	}, nil
 }

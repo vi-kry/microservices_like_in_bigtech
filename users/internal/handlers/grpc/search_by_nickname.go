@@ -6,7 +6,17 @@ import (
 	pb "github.com/vi-kry/microservices_like_in_bigtech/users/pkg"
 )
 
-func (s *Server) SearchByNickname(ctx context.Context, req *pb.SearchByNicknameRequest) (*pb.SearchByNicknameResponse, error) {
+func (h *Handler) SearchByNickname(ctx context.Context, req *pb.SearchByNicknameRequest) (*pb.SearchByNicknameResponse, error) {
+	params := paramsFromPbSearchByNicknameRequest(req)
 
-	return &pb.SearchByNicknameResponse{Profiles: []*pb.UserProfile{&pb.UserProfile{}}}, nil
+	userProfiles, err := h.UsersUsecase.SearchByNickname(ctx, params)
+	if err != nil {
+		return nil, err
+	}
+
+	userProfilesToPb := modelsUserProfilesToPb(userProfiles)
+
+	return &pb.SearchByNicknameResponse{
+		Profiles: userProfilesToPb,
+	}, nil
 }

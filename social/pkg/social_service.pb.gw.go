@@ -359,9 +359,9 @@ func RegisterSocialServiceHandler(ctx context.Context, mux *runtime.ServeMux, co
 
 // RegisterSocialServiceHandlerClient registers the http handlers for service SocialService
 // to "mux". The handlers forward requests to the grpc endpoint over the given implementation of "SocialServiceClient".
-// Note: the gRPC framework executes interceptors within the gRPC handler. If the passed in "SocialServiceClient"
+// Note: the gRPC framework executes interceptors within the gRPC handlers. If the passed in "SocialServiceClient"
 // doesn't go through the normal gRPC flow (creating a gRPC client etc.) then it will be up to the passed in
-// "SocialServiceClient" to call the correct interceptors. This client ignores the HTTP middlewares.
+// "SocialServiceClient" to call the correct interceptors. This client ignores the HTTP middleware.
 func RegisterSocialServiceHandlerClient(ctx context.Context, mux *runtime.ServeMux, client SocialServiceClient) error {
 	mux.Handle(http.MethodPost, pattern_SocialService_SendFriendRequest_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())

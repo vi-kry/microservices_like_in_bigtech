@@ -1,8 +1,6 @@
 module github.com/vi-kry/microservices_like_in_bigtech/gateway
 
-go 1.24.0
-
-toolchain go1.24.7
+go 1.25.0
 
 require (
 	github.com/vi-kry/microservices_like_in_bigtech/auth v0.0.1

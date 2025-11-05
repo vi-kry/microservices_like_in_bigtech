@@ -215,8 +215,7 @@
       "type": "object",
       "properties": {
         "userId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "nickname": {
           "type": "string"
@@ -242,8 +241,7 @@
       "type": "object",
       "properties": {
         "userId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         }
       },
       "title": "Get profile by user ID"
@@ -302,8 +300,7 @@
       "type": "object",
       "properties": {
         "userId": {
-          "type": "string",
-          "format": "uint64"
+          "type": "string"
         },
         "nickname": {
           "type": "string"
@@ -328,11 +325,20 @@
     "usersUserProfile": {
       "type": "object",
       "properties": {
+        "userId": {
+          "type": "string",
+          "title": "string nickname = 1 [(buf.validate.field).string = {\r\n   pattern: \"^[a-z0-9_]{3,20}$\"\r\n }];"
+        },
         "nickname": {
+          "type": "string"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "avatarUrl": {
           "type": "string"
         }
       },
-      "description": "string nickname = 1 [(buf.validate.field).string = {\r\n    pattern: \"^[a-z0-9_]{3,20}$\"\r\n  }];",
       "title": "User profile"
     }
   }

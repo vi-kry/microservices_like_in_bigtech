@@ -1,33 +1,36 @@
 syntax = "proto3";
 
+import "google/protobuf/timestamp.proto";
+
 package github.com.vi_kry.microservices_like_in_bigtech.chat;
 
 option go_package = "github.com/vi-kry/microservices_like_in_bigtech/chat/pkg;chat";
 
 // Chat
 message Chat {
-  uint64 chat_id = 1;
+  string chat_id = 1;
   string name = 2;
+  repeated string user_ids = 3;
 }
 
 // Message
 message Message {
-  uint64 message_id = 1;
+  string message_id = 1;
   string text = 2;
 }
 
 // Create direct chat
 message CreateDirectChatRequest {
-  uint64 participant_id = 1;
+  string participant_id = 1;
 }
 
 message CreateDirectChatResponse {
-  uint64 chat_id = 1;
+  string chat_id = 1;
 }
 
 // Get chat
 message GetChatRequest {
-  uint64 chat_id = 1;
+  string chat_id = 1;
 }
 
 message GetChatResponse {
@@ -36,7 +39,7 @@ message GetChatResponse {
 
 // Get chat list by user ID
 message ListUserChatsRequest {
-  uint64 user_id = 1;
+  string user_id = 1;
 }
 
 message ListUserChatsResponse {
@@ -45,16 +48,16 @@ message ListUserChatsResponse {
 
 // Get user list by chat ID
 message ListChatMembersRequest {
-  uint64 chat_id = 1;
+  string chat_id = 1;
 }
 
 message ListChatMembersResponse {
-  repeated uint64 user_ids = 1;
+  repeated string user_ids = 1;
 }
 
 // Send message
 message SendMessageRequest {
-  uint64 chat_id = 1;
+  string chat_id = 1;
   string text = 2;
 }
 
@@ -64,7 +67,7 @@ message SendMessageResponse {
 
 // List messages
 message ListMessagesRequest {
-  uint64 chat_id = 1;
+  string chat_id = 1;
   uint32  limit = 2;
   optional string cursor = 3;
 }
@@ -76,8 +79,10 @@ message ListMessagesResponse {
 
 // Stream messages
 message StreamMessagesRequest {
-  uint64 chat_id = 1;
-  optional int64 since_unix_ms = 2;
+  string chat_id = 1;
+  optional google.protobuf.Timestamp since_unix_ms = 2;
 }
 
-message StreamMessagesResponse {}
+message StreamMessagesResponse {
+  Message message = 1;
+}
